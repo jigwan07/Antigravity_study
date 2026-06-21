@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>고대밥상 - 고려대 실시간 잔여 좌석 및 예약</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              50: '#fdf2f4',
+              100: '#fbe5e9',
+              200: '#f7ccd6',
+              300: '#f0a3b5',
+              400: '#e5708d',
+              500: '#d54366',
+              600: '#bc274c',
+              700: '#9d1c3a',
+              800: '#861f41', // 고대 크림슨 메인 컬러
+              900: '#6b1834',
+              950: '#3c091a',
+            },
+            slate: {
+              850: '#1e293b',
+              925: '#0f172a',
+              950: '#020617',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Style Sheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 데스크톱용 백그라운드 디자인 데코레이션 -->
+  <div class="hidden lg:flex absolute left-12 top-1/2 -translate-y-1/2 flex-col space-y-4 max-w-sm z-10 animate-fade-in-up">
+    <div class="flex items-center space-x-3 text-crimson-800">
+      <div class="w-12 h-12 bg-crimson-800/10 rounded-2xl flex items-center justify-center border border-crimson-800/20">
+        <i data-lucide="utensils" class="w-6 h-6 text-crimson-800"></i>
+      </div>
+      <h1 class="text-3xl font-bold tracking-tight text-white">고대밥상</h1>
+    </div>
+    <p class="text-slate-400 text-sm leading-relaxed">
+      고려대학교 정문, 후문, 참살이길 일대 식당들의 실시간 잔여 좌석을 즉시 확인하고 기다림 없이 테이블을 선점하세요.
+    </p>
+    <div class="border-l-2 border-crimson-800 pl-4 py-1 mt-2">
+      <p class="text-xs text-slate-500 font-mono">Ver 2.0 Web Sim</p>
+    </div>
+  </div>
+
+  <div class="hidden lg:flex absolute right-12 top-1/2 -translate-y-1/2 flex-col space-y-4 max-w-sm z-10 animate-fade-in-up" style="animation-delay: 0.1s">
+    <div class="glass-panel p-6 rounded-2xl border border-slate-700/30">
+      <h3 class="text-sm font-semibold text-slate-200 mb-2 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 bg-green-500 rounded-full animate-ping"></span>
+        GitHub Pages Live Demo
+      </h3>
+      <p class="text-xs text-slate-400 leading-relaxed mb-3">
+        본 앱은 프론트엔드 모의(Mock) DB 환경에서 구동됩니다. 가상의 예약을 생성한 후, 아래의 <strong>예약 취소 기능</strong>을 사용하여 예약을 취소하거나 15분 미방문 시 좌석이 자동 취소되는 메커니즘을 테스트할 수 있습니다.
+      </p>
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-700/50 pt-2 font-mono">
+          <span>Storage: LocalStorage</span>
+          <span>Cron: 10s Cycle</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 스마트폰 시뮬레이터 본체 -->
+  <main class="phone-simulator animate-fade-in-up">
+    <!-- 아이폰 스타일 노치 -->
+    <div class="phone-notch">
+      <div class="phone-notch-camera"></div>
+      <div class="phone-notch-speaker"></div>
+    </div>
+
+    <!-- 가상 상태바 -->
+    <div class="phone-status-bar select-none">
+      <span id="status-bar-time" class="font-semibold text-slate-300">12:30</span>
+      <div class="flex items-center space-x-1.5">
+        <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+        <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+        <i data-lucide="battery" class="w-4 h-4"></i>
+      </div>
+    </div>
+
+    <!-- 모바일 스크린 영역 (내용이 동적으로 교체됨) -->
+    <div id="app" class="phone-screen pb-6">
+      <!-- 렌더링 엔진에 의해 화면이 렌더링됩니다. -->
+    </div>
+
+    <!-- 가상 홈 버튼 바 -->
+    <div class="phone-home-indicator"></div>
+  </main>
+
+  <!-- 글로벌 토스트 팝업 컨테이너 -->
+  <div id="toast-container" class="absolute bottom-10 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center space-y-2"></div>
+
+  <!-- 데이터 스크립트 및 비즈니스 로직 스크립트 로드 -->
+  <script src="restaurants.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

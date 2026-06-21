@@ -1,0 +1,220 @@
+/* 고대밥상 커스텀 글로벌 스타일 */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+body {
+  font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+  background-color: #0f172a; /* Slate 900 기본 다크 백그라운드 */
+  color: #f1f5f9;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* 모바일 디바이스 시뮬레이터 쉘 */
+.phone-simulator {
+  position: relative;
+  width: 412px;
+  height: 840px;
+  background: #1e293b; /* Slate 800 */
+  border: 12px solid #020617; /* Slate 950 */
+  border-radius: 48px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 4px #334155;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 모바일 화면 내부 컨테이너 */
+.phone-screen {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  background-color: #0b0f19; /* 매우 세련된 딥다크 블루네이비 */
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 스크롤바 커스텀 */
+.phone-screen::-webkit-scrollbar {
+  width: 5px;
+}
+.phone-screen::-webkit-scrollbar-track {
+  background: transparent;
+}
+.phone-screen::-webkit-scrollbar-thumb {
+  background: rgba(134, 31, 65, 0.3); /* Crimson 투명 */
+  border-radius: 999px;
+}
+.phone-screen::-webkit-scrollbar-thumb:hover {
+  background: rgba(134, 31, 65, 0.6);
+}
+
+/* 아이폰 스타일 노치 바 */
+.phone-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 28px;
+  background-color: #020617;
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.phone-notch-camera {
+  width: 10px;
+  height: 10px;
+  background-color: #0f172a;
+  border-radius: 50%;
+  margin-right: 12px;
+}
+
+.phone-notch-speaker {
+  width: 40px;
+  height: 4px;
+  background-color: #1e293b;
+  border-radius: 99px;
+}
+
+/* 가상 상단 인디케이터 바 */
+.phone-status-bar {
+  height: 38px;
+  padding: 12px 24px 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: #94a3b8;
+  z-index: 40;
+  background-color: #0b0f19;
+}
+
+/* 가상 하단 인디케이터 홈 바 */
+.phone-home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 5px;
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 99px;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* 크림슨 그라데이션 및 디자인 유틸리티 */
+.bg-crimson-gradient {
+  background: linear-gradient(135deg, #861F41 0%, #A61C3C 100%);
+}
+
+.bg-crimson-gradient-hover:hover {
+  background: linear-gradient(135deg, #99234a 0%, #bd234a 100%);
+}
+
+.text-crimson {
+  color: #861F41;
+}
+
+.border-crimson {
+  border-color: #861F41;
+}
+
+.bg-crimson-light {
+  background-color: rgba(134, 31, 65, 0.1);
+}
+
+/* 글래스모피즘 컴포넌트 */
+.glass-panel {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* 부드러운 페이지 트랜지션 애니메이션 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 펄스 애니메이션 (예약중 실시간 인디케이터용) */
+@keyframes pulse-crimson {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(134, 31, 65, 0.7);
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.8;
+    box-shadow: 0 0 0 6px rgba(134, 31, 65, 0);
+  }
+}
+
+.pulse-crimson {
+  animation: pulse-crimson 2s infinite;
+}
+
+/* 스마트폰 전용 크기 대응 미디어 쿼리 */
+@media (max-width: 640px) {
+  body {
+    background-color: #0b0f19;
+    overflow: auto;
+  }
+  .phone-simulator {
+    width: 100%;
+    height: 100vh;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .phone-notch {
+    display: none;
+  }
+  .phone-status-bar {
+    padding-top: 16px;
+  }
+}
+
+/* 가상 맵 디자인 뷰포트 */
+.mock-map {
+  background-color: #111827;
+  background-image: 
+    radial-gradient(#1f2937 1px, transparent 1px), 
+    radial-gradient(#1f2937 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
